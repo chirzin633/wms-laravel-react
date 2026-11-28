@@ -26,7 +26,7 @@ return new class extends Migration
             $table->timestamps();
 
             $table->index('sku');
-            $table->index('barcoe');
+            $table->index('barcode');
             $table->index('name');
             $table->index('category_id');
             $table->index('is_active');

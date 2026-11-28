@@ -22,7 +22,7 @@ return new class extends Migration
 
             $table->timestamps();
 
-            $table->index('goods_receipt_items');
+            $table->index('goods_receipt_id');
             $table->index('product_id');
             $table->index('location_id');
         });

@@ -19,7 +19,7 @@ return new class extends Migration
 
             $table->enum('type', ['in', 'out', 'adjustment', 'transfer']);
 
-            $table->unsignedInteger('quantity');
+            $table->integer('quantity');
 
             $table->string('reference_type')->nullable();
             $table->unsignedBigInteger('reference_id')->nullable();

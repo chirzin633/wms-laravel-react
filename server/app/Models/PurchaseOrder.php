@@ -38,7 +38,7 @@ class PurchaseOrder extends Model
 
     public function goodsReceipt(): HasMany
     {
-        return $this->hasMany(GoodReceipt::class);
+        return $this->hasMany(GoodsReceipt::class);
     }
 
     public function scopeWithStatus(Builder $query, $status)
@@ -82,7 +82,7 @@ class PurchaseOrder extends Model
     public function getTotalAmountAttribute()
     {
         return $this->items->sum(function ($item) {
-            return $this->quantity_ordered * $item->unit_price;
+            return $item->quantity_ordered * $item->unit_price;
         });
     }
 }

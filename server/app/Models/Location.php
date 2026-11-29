@@ -45,7 +45,7 @@ class Location extends Model
         return $query;
     }
 
-    public function scopeOfTyoe(Builder $query, $type)
+    public function scopeOfType(Builder $query, $type)
     {
         if ($type) {
             return $query->where('type', $type);

@@ -18,7 +18,7 @@ return new class extends Migration
             $table->foreignId('warehouse_id')->constrained('warehouses')->restrictOnDelete();
             $table->foreignId('location_id')->constrained('locations')->restrictOnDelete();
 
-            $table->string('batch_no')->nullable();
+            $table->string('batch_no')->default('');
             $table->timestamp('expired_at')->nullable();
             $table->unsignedInteger('quantity')->default(0);
             $table->unsignedBigInteger('reserved_quantity')->default(0);

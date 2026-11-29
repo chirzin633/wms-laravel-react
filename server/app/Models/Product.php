@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Product extends Model
@@ -19,13 +20,19 @@ class Product extends Model
         'name',
         'unit',
         'min_stock',
-        'is_active'
+        'is_active',
+        'qr_code'
     ];
 
     protected $casts = [
         'min_stock' => 'integer',
         'is_active' => 'boolean'
     ];
+
+    public function stocks(): HasMany
+    {
+        return $this->hasMany(Stock::class);
+    }
 
     public function category(): BelongsTo
     {
@@ -50,7 +57,7 @@ class Product extends Model
         return $query;
     }
 
-    public function gerenateQrCodeContent()
+    public function generateQrCodeContent()
     {
         return $this->sku;
     }

@@ -24,7 +24,7 @@ class PickingList extends Model
         return $this->belongsTo(SalesOrder::class);
     }
 
-    public function assigne(): BelongsTo
+    public function assignee(): BelongsTo
     {
         return $this->belongsTo(User::class, 'assigned_to');
     }

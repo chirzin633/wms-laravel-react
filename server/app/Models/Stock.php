@@ -19,6 +19,8 @@ class Stock extends Model
         'location_id',
         'batch_no',
         'expired_at',
+        'quantity',
+        'reserved_quantity'
     ];
 
     protected $casts = [
@@ -42,9 +44,12 @@ class Stock extends Model
         return $this->belongsTo(Location::class);
     }
 
-    public function movements(): HasMany
+    public function movementsQuery(): Builder
     {
-        return $this->hasMany(StockMovement::class);
+        return StockMovement::query()
+            ->where('product_id', $this->product_id)
+            ->where('location_id', $this->location_id)
+            ->orderBy('created_at');
     }
 
     public function getAvailableQuantityAttribute()

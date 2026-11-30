@@ -2,8 +2,10 @@
 
 use App\Http\Controllers\Api\V1\AuthController;
 use App\Http\Controllers\Api\V1\CategoryController;
+use App\Http\Controllers\Api\V1\CustomerController;
 use App\Http\Controllers\Api\V1\LocationController;
 use App\Http\Controllers\Api\V1\ProductController;
+use App\Http\Controllers\Api\V1\SupplierController;
 use App\Http\Controllers\Api\V1\WarehouseController;
 use Illuminate\Support\Facades\Route;
 
@@ -40,5 +42,13 @@ Route::prefix('v1')->group(function () {
         Route::get('/locations/{location}', [LocationController::class, 'show']);
         Route::put('/locations/{location}', [LocationController::class, 'update'])->middleware('role:admin');
         Route::delete('/locations/{location}', [LocationController::class, 'destroy'])->middleware('role:admin');
+
+        // Suppliers
+        Route::apiResource('suppliers', SupplierController::class)->only('index', 'show');
+        Route::apiResource('suppliers', SupplierController::class)->only('store', 'update', 'destroy')->middleware('role:admin');
+
+        // Customer
+        Route::apiResource('customers', CustomerController::class)->only('index', 'show');
+        Route::apiResource('customers', CustomerController::class)->only('store', 'update', 'destroy')->middleware('role:admin');
     });
 });

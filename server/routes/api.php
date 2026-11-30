@@ -5,6 +5,8 @@ use App\Http\Controllers\Api\V1\CategoryController;
 use App\Http\Controllers\Api\V1\CustomerController;
 use App\Http\Controllers\Api\V1\LocationController;
 use App\Http\Controllers\Api\V1\ProductController;
+use App\Http\Controllers\Api\V1\StockController;
+use App\Http\Controllers\Api\V1\StockMovementController;
 use App\Http\Controllers\Api\V1\SupplierController;
 use App\Http\Controllers\Api\V1\WarehouseController;
 use Illuminate\Support\Facades\Route;
@@ -50,5 +52,11 @@ Route::prefix('v1')->group(function () {
         // Customer
         Route::apiResource('customers', CustomerController::class)->only('index', 'show');
         Route::apiResource('customers', CustomerController::class)->only('store', 'update', 'destroy')->middleware('role:admin');
+
+        // Inventory
+        Route::post('/stocks/adjustment', [StockController::class, 'adjustment'])->middleware('role:admin');
+        Route::get('/stocks', [StockController::class, 'index']);
+        Route::get('/stocks/{product_id}/summary', [StockController::class, 'summary']);
+        Route::get('/stock-movements', [StockMovementController::class, 'index']);
     });
 });

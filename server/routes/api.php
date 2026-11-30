@@ -2,7 +2,9 @@
 
 use App\Http\Controllers\Api\V1\AuthController;
 use App\Http\Controllers\Api\V1\CategoryController;
+use App\Http\Controllers\Api\V1\LocationController;
 use App\Http\Controllers\Api\V1\ProductController;
+use App\Http\Controllers\Api\V1\WarehouseController;
 use Illuminate\Support\Facades\Route;
 
 
@@ -24,9 +26,19 @@ Route::prefix('v1')->group(function () {
         Route::get('/products/lookup', [ProductController::class, 'lookup']);
         Route::get('/products/{product}', [ProductController::class, 'show']);
         Route::get('/products/{product}/qr', [ProductController::class, 'qr']);
-
         Route::post('/products', [ProductController::class, 'store'])->middleware('role:admin');
         Route::put('/products/{product}', [ProductController::class, 'update'])->middleware('role:admin');
         Route::delete('/products/{product}', [ProductController::class, 'destroy'])->middleware('role:admin');
+
+        // Warehouse
+        Route::get('/warehouses', [WarehouseController::class, 'index']);
+        Route::get('/warehouses/{warehouse}/locations', [LocationController::class, 'index']);
+        Route::post('/warehouses/{warehouse}/locations', [LocationController::class, 'store'])->middleware('role:admin');
+
+        // Location
+        Route::get('/locations/lookup', [LocationController::class, 'lookup']);
+        Route::get('/locations/{location}', [LocationController::class, 'show']);
+        Route::put('/locations/{location}', [LocationController::class, 'update'])->middleware('role:admin');
+        Route::delete('/locations/{location}', [LocationController::class, 'destroy'])->middleware('role:admin');
     });
 });

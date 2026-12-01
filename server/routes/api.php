@@ -3,6 +3,7 @@
 use App\Http\Controllers\Api\V1\AuthController;
 use App\Http\Controllers\Api\V1\CategoryController;
 use App\Http\Controllers\Api\V1\CustomerController;
+use App\Http\Controllers\Api\V1\DashboardController;
 use App\Http\Controllers\Api\V1\GoodsReceiptController;
 use App\Http\Controllers\Api\V1\LocationController;
 use App\Http\Controllers\Api\V1\PickingListController;
@@ -88,5 +89,8 @@ Route::prefix('v1')->group(function () {
         Route::get('/shipments', [ShipmentController::class, 'index']);
         Route::get('/shipments/{shipment}', [ShipmentController::class, 'show']);
         Route::post('/shipments', [ShipmentController::class, 'store'])->middleware('role:staff');
+
+        // Dashboard
+        Route::get('/dashboard', [DashboardController::class, 'index']);
     });
 });

@@ -5,6 +5,7 @@ use App\Http\Controllers\Api\V1\CategoryController;
 use App\Http\Controllers\Api\V1\CustomerController;
 use App\Http\Controllers\Api\V1\GoodsReceiptController;
 use App\Http\Controllers\Api\V1\LocationController;
+use App\Http\Controllers\Api\V1\PickingListController;
 use App\Http\Controllers\Api\V1\ProductController;
 use App\Http\Controllers\Api\V1\PurchaseOrderController;
 use App\Http\Controllers\Api\V1\SalesOrderController;
@@ -77,5 +78,9 @@ Route::prefix('v1')->group(function () {
         Route::post('/sales-orders', [SalesOrderController::class, 'store'])->middleware('role:staff');
         Route::get('/sales-orders/{salesOrder}', [SalesOrderController::class, 'show']);
         Route::post('/sales-orders/{salesOrder}/confirm', [SalesOrderController::class, 'confirm'])->middleware('role:staff');
+
+        // Picking List
+        Route::get('/sales-orders/{salesOrder}/picking-list', [PickingListController::class, 'show']);
+        Route::post('/picking-lists/{pickingList}/pick', [PickingListController::class, 'pick'])->middleware('role:staff');
     });
 });

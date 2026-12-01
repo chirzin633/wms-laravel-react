@@ -7,6 +7,7 @@ use App\Http\Controllers\Api\V1\GoodsReceiptController;
 use App\Http\Controllers\Api\V1\LocationController;
 use App\Http\Controllers\Api\V1\ProductController;
 use App\Http\Controllers\Api\V1\PurchaseOrderController;
+use App\Http\Controllers\Api\V1\SalesOrderController;
 use App\Http\Controllers\Api\V1\StockController;
 use App\Http\Controllers\Api\V1\StockMovementController;
 use App\Http\Controllers\Api\V1\SupplierController;
@@ -70,5 +71,11 @@ Route::prefix('v1')->group(function () {
         // Goods Receipt
         Route::get('/goods-receipts', [GoodsReceiptController::class, 'index']);
         Route::post('/goods-receipts', [GoodsReceiptController::class, 'store'])->middleware('role:staff');
+
+        // Sales Orders
+        Route::get('/sales-orders', [SalesOrderController::class, 'index']);
+        Route::post('/sales-orders', [SalesOrderController::class, 'store'])->middleware('role:staff');
+        Route::get('/sales-orders/{salesOrder}', [SalesOrderController::class, 'show']);
+        Route::post('/sales-orders/{salesOrder}/confirm', [SalesOrderController::class, 'confirm'])->middleware('role:staff');
     });
 });

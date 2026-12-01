@@ -104,4 +104,48 @@ class StockService
             return $stock->fresh();
         });
     }
+
+    public function ship($productId, $locationId, $quantity, $referenceType, $referenceId, $userId)
+    {
+        return DB::transaction(function () use ($productId, $locationId, $quantity, $referenceType, $referenceId, $userId) {
+            $stock = Stock::query()
+                ->where('product_id', $productId)
+                ->where('location_id', $locationId)
+                ->where('batch_no', '')
+                ->lockForUpdate()
+                ->firstOrFail();
+
+            // validasi stok fisik cukup
+            if ($stock->quantity < $quantity) {
+                throw new RuntimeException(
+                    "Stok fisik tidak mencukupi untuk shipment. Tersedia: {$stock->quantity}, dibutuhkan: {$quantity}."
+                );
+            }
+
+            // validasi reservasi cukup
+            if ($stock->reserved_quantity < $quantity) {
+                throw new RuntimeException(
+                    "Reservasi stok tidak mencukupi untuk shipment. Reserved: {$stock->reserved_quantity}, dibutuhkan: {$quantity}."
+                );
+            }
+
+            // kurangi stok dan reservasi sekaligus
+            $stock->quantity -= $quantity;
+            $stock->reserved_quantity -= $quantity;
+            $stock->save();
+
+            // buat audit trail movement
+            StockMovement::create([
+                'product_id' => $productId,
+                'warehouse_id' => $stock->warehouse_id,
+                'location_id' => $locationId,
+                'type' => 'out',
+                'quantity' => $quantity,
+                'reference_type' => $referenceType,
+                'reference_id' => $referenceId,
+                'created_by' => $userId,
+            ]);
+            return $stock->fresh();
+        });
+    }
 }

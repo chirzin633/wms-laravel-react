@@ -9,6 +9,7 @@ use App\Http\Controllers\Api\V1\PickingListController;
 use App\Http\Controllers\Api\V1\ProductController;
 use App\Http\Controllers\Api\V1\PurchaseOrderController;
 use App\Http\Controllers\Api\V1\SalesOrderController;
+use App\Http\Controllers\Api\V1\ShipmentController;
 use App\Http\Controllers\Api\V1\StockController;
 use App\Http\Controllers\Api\V1\StockMovementController;
 use App\Http\Controllers\Api\V1\SupplierController;
@@ -82,5 +83,10 @@ Route::prefix('v1')->group(function () {
         // Picking List
         Route::get('/sales-orders/{salesOrder}/picking-list', [PickingListController::class, 'show']);
         Route::post('/picking-lists/{pickingList}/pick', [PickingListController::class, 'pick'])->middleware('role:staff');
+
+        // Shipments
+        Route::get('/shipments', [ShipmentController::class, 'index']);
+        Route::get('/shipments/{shipment}', [ShipmentController::class, 'show']);
+        Route::post('/shipments', [ShipmentController::class, 'store'])->middleware('role:staff');
     });
 });

@@ -1,0 +1,48 @@
+import { createBrowserRouter, Navigate } from "react-router";
+import AppLayout from "./components/layout/AppLayout";
+import ProtectedRoute from "./components/layout/ProtectedRoute";
+import LoginPage from "./features/auth/pages/LoginPage";
+import DashboardPage from "./features/dashboard/pages/DashboardPage";
+import ProductListPage from "./features/products/pages/ProductListPage";
+import RoleGuard from "./components/layout/RoleGuard";
+import PickingPage from "./features/picking/pages/PickingPage";
+import NotFoundPage from "./features/not-found/pages/NotFoundPage";
+
+function ProtectedLayout() {
+  return (
+    <ProtectedRoute>
+      <AppLayout />
+    </ProtectedRoute>
+  );
+}
+
+export const router = createBrowserRouter([
+  // Halaman publik
+  { path: "/login", element: <LoginPage /> },
+
+  // Halaman butuh login
+  {
+    path: "/",
+    element: <ProtectedLayout />,
+    children: [
+      { index: true, element: <Navigate to="/dashboard" replace /> },
+      { path: "dashboard", element: <DashboardPage /> },
+
+      // Master data
+      { path: "products", element: <ProductListPage /> },
+
+      // Guard role
+      {
+        path: "sales-orders/:salesOrderId/picking",
+        element: (
+          <RoleGuard allowedRoles={["staff", "admin"]}>
+            <PickingPage />
+          </RoleGuard>
+        ),
+      },
+    ],
+  },
+
+  // fallback 404
+  { path: "*", element: <NotFoundPage /> },
+]);

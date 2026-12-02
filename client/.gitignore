@@ -180,5 +180,7 @@ sketch
 # Ignore all local history of files
 .history
 .ionide
+DESIGN.md
+System Design.md
 
 # End of https://www.toptal.com/developers/gitignore/api/node,composer,react,visualstudiocode

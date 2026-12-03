@@ -3,6 +3,7 @@
 namespace App\Http\Requests\Category;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 use Override;
 
 class StoreCategoryRequest extends FormRequest
@@ -18,8 +19,8 @@ class StoreCategoryRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'name' => ['required', 'string', 'max:255'],
-            'slug' => ['required', 'string', 'max:255', 'unique:categories,slug']
+            'name' => ['required', 'string', 'max:255', Rule::unique('categories', 'name')->withoutTrashed()],
+            'slug' => ['required', 'string', 'max:255', 'regex:/^[a-z0-9]+(?:-[a-z0-9]+)*$/', Rule::unique('categories', 'slug')->withoutTrashed()],
         ];
     }
 
@@ -28,8 +29,10 @@ class StoreCategoryRequest extends FormRequest
     {
         return [
             'name.required' => 'Nama kategori wajib diisi.',
+            'name.unique' => 'Nama kategori sudah digunakan.',
             'name.max' => 'Nama kategori maksimal 255 karakter.',
             'slug.required' => 'Slug kategori wajib diisi.',
+            'slug.regex' => 'Slug kategori hanya boleh berisi huruf kecil, angka, dan tanda hubung (-).',
             'slug.unique' => 'Slug kategori sudah digunakan.',
         ];
     }

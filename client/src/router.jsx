@@ -9,6 +9,7 @@ import PickingPage from "./features/picking/pages/PickingPage";
 import NotFoundPage from "./features/not-found/pages/NotFoundPage";
 import { ROLES } from "./lib/constants";
 import SandboxPage from "./features/sandbox/SandboxPage";
+import CategoryListPage from "./features/categories/pages/CategoryListPage";
 
 function ProtectedLayout() {
   return (
@@ -28,7 +29,9 @@ export const router = createBrowserRouter([
     element: <ProtectedLayout />,
     children: [
       { index: true, element: <Navigate to="/dashboard" replace /> },
+
       { path: "dashboard", element: <DashboardPage /> },
+      { path: "categories", element: <CategoryListPage /> },
 
       {
         path: "profile",

@@ -34,7 +34,7 @@ export default function Button(props) {
       type={type}
       disabled={disabled || isLoading}
       className={clsx(
-        "inline-flex items-center justify-center gap-2 rounded-full font-semibold transition-all active:scale-[0.99] disabled:opacity-60 disabled:cursor-not-allowed disabled:active:scale-100",
+        "inline-flex items-center justify-center gap-2 rounded-full font-semibold transition-all active:scale-[0.99] disabled:opacity-60 disabled:cursor-not-allowed disabled:active:scale-100 cursor-pointer",
         VARIANTS[variant],
         SIZES[size],
         className,

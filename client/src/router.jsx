@@ -8,6 +8,7 @@ import RoleGuard from "./components/layout/RoleGuard";
 import PickingPage from "./features/picking/pages/PickingPage";
 import NotFoundPage from "./features/not-found/pages/NotFoundPage";
 import { ROLES } from "./lib/constants";
+import SandboxPage from "./features/sandbox/SandboxPage";
 
 function ProtectedLayout() {
   return (
@@ -48,6 +49,9 @@ export const router = createBrowserRouter([
           </RoleGuard>
         ),
       },
+
+      // Sandbox
+      { path: "sandbox", element: <SandboxPage /> },
     ],
   },
 

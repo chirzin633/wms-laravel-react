@@ -7,6 +7,7 @@ import ProductListPage from "./features/products/pages/ProductListPage";
 import RoleGuard from "./components/layout/RoleGuard";
 import PickingPage from "./features/picking/pages/PickingPage";
 import NotFoundPage from "./features/not-found/pages/NotFoundPage";
+import { ROLES } from "./lib/constants";
 
 function ProtectedLayout() {
   return (
@@ -35,7 +36,7 @@ export const router = createBrowserRouter([
       {
         path: "sales-orders/:salesOrderId/picking",
         element: (
-          <RoleGuard allowedRoles={["staff", "admin"]}>
+          <RoleGuard allowedRoles={[ROLES.STAFF, ROLES.ADMIN]}>
             <PickingPage />
           </RoleGuard>
         ),

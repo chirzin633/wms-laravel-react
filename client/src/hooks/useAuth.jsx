@@ -1,16 +1,17 @@
 import { useState } from "react";
 import { clearAuth, getStoredUser } from "../lib/storage";
-import { replace, useNavigate } from "react-router";
+import { useNavigate } from "react-router";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { logoutApi } from "../features/auth/api";
+import { ROLES } from "../lib/constants";
 
 export function useAuth() {
   const [user] = useState(() => getStoredUser());
   const navigate = useNavigate();
   const queryClient = useQueryClient();
 
-  // logout sementara
   const logoutMutation = useMutation({
-    mutationFn: async () => {},
+    mutationFn: logoutApi,
     onSettled: () => {
       clearAuth();
       queryClient.clear();
@@ -21,9 +22,9 @@ export function useAuth() {
   return {
     user,
     isAuthenticated: Boolean(user),
-    canWriteMaster: user?.role === "admin",
-    canOperate: ["staff", "admin"].includes(user?.role),
-    isAdmin: user?.role === "admin",
+    canWriteMaster: user?.role === ROLES.ADMIN,
+    canOperate: [ROLES.STAFF, ROLES.ADMIN].includes(user?.role),
+    isAdmin: user?.role === ROLES.ADMIN,
     logout: () => logoutMutation.mutate(),
     isLoggingOut: logoutMutation.isPending,
   };

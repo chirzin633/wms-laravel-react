@@ -1,3 +1,19 @@
+import {
+  ArrowLeftRight,
+  Boxes,
+  ClipboardList,
+  LayoutDashboard,
+  Package,
+  PackageCheck,
+  ScanLine,
+  Send,
+  ShoppingCart,
+  Tags,
+  Truck,
+  Users,
+  Warehouse,
+} from "lucide-react";
+
 export const DEFAULT_PER_PAGE = 15;
 
 export const queryKeys = {
@@ -48,3 +64,78 @@ export const chartColors = {
 };
 
 export const ROLES = { ADMIN: "admin", STAFF: "staff", VIEWER: "viewer" };
+
+export const SIDEBAR_MENU = [
+  {
+    section: "Overview",
+    items: [
+      {
+        label: "Dashboard",
+        to: "/dashboard",
+        icon: LayoutDashboard,
+        roles: [],
+      },
+    ],
+  },
+
+  {
+    section: "Master Data",
+    items: [
+      { label: "Kategori", to: "/categories", icon: Tags, roles: [] },
+      { label: "Produk", to: "/products", icon: Package, roles: [] },
+      { label: "Supplier", to: "/suppliers", icon: Truck, roles: [] },
+      { label: "Customer", to: "/customers", icon: Users, roles: [] },
+      { label: "Gudang", to: "/warehouses", icon: Warehouse, roles: [] },
+    ],
+  },
+
+  {
+    section: "Inventori",
+    items: [
+      { label: "Stok", to: "/stocks", icon: Boxes, roles: [] },
+      {
+        label: "Riwayat Pergerakan",
+        to: "/stock-movements",
+        icon: ArrowLeftRight,
+        roles: [],
+      },
+    ],
+  },
+
+  {
+    section: "Inbound",
+    items: [
+      {
+        label: "Purchase Order",
+        to: "/purchase-orders",
+        icon: ClipboardList,
+        roles: [],
+      },
+      {
+        label: "Goods Receipt",
+        to: "/goods-receipts",
+        icon: PackageCheck,
+        roles: [],
+      },
+    ],
+  },
+
+  {
+    section: "Outbound",
+    items: [
+      {
+        label: "Sales Order",
+        to: "/sales-orders",
+        icon: ShoppingCart,
+        roles: [],
+      },
+      {
+        label: "Picking",
+        to: "/sales-orders",
+        icon: ScanLine,
+        roles: ["staff", "admin"],
+      },
+      { label: "Shipment", to: "/shipments", icon: Send, roles: [] },
+    ],
+  },
+];

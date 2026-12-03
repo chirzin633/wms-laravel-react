@@ -29,6 +29,13 @@ export const router = createBrowserRouter([
       { index: true, element: <Navigate to="/dashboard" replace /> },
       { path: "dashboard", element: <DashboardPage /> },
 
+      {
+        path: "profile",
+        element: (
+          <div className="text-text-secondary">Profil (coming soon)</div>
+        ),
+      },
+
       // Master data
       { path: "products", element: <ProductListPage /> },
 

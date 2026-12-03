@@ -23,6 +23,8 @@
 
   --font-sans:
     "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --animate-slide-in-left: slide-in-left 0.3s ease-out forwards;
 }
 
 body {

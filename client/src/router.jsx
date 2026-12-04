@@ -10,6 +10,7 @@ import NotFoundPage from "./features/not-found/pages/NotFoundPage";
 import { ROLES } from "./lib/constants";
 import SandboxPage from "./features/sandbox/SandboxPage";
 import CategoryListPage from "./features/categories/pages/CategoryListPage";
+import SupplierListPage from "./features/suppliers/pages/SupplierListPage";
 
 function ProtectedLayout() {
   return (
@@ -32,6 +33,7 @@ export const router = createBrowserRouter([
 
       { path: "dashboard", element: <DashboardPage /> },
       { path: "categories", element: <CategoryListPage /> },
+      { path: "suppliers", element: <SupplierListPage /> },
 
       {
         path: "profile",

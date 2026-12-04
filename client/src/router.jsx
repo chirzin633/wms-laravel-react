@@ -11,6 +11,7 @@ import { ROLES } from "./lib/constants";
 import SandboxPage from "./features/sandbox/SandboxPage";
 import CategoryListPage from "./features/categories/pages/CategoryListPage";
 import SupplierListPage from "./features/suppliers/pages/SupplierListPage";
+import CustomerListPage from "./features/customers/pages/CustomerListPage";
 
 function ProtectedLayout() {
   return (
@@ -34,6 +35,7 @@ export const router = createBrowserRouter([
       { path: "dashboard", element: <DashboardPage /> },
       { path: "categories", element: <CategoryListPage /> },
       { path: "suppliers", element: <SupplierListPage /> },
+      { path: "customers", element: <CustomerListPage /> },
 
       {
         path: "profile",

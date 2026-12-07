@@ -12,6 +12,9 @@ import SandboxPage from "./features/sandbox/SandboxPage";
 import CategoryListPage from "./features/categories/pages/CategoryListPage";
 import SupplierListPage from "./features/suppliers/pages/SupplierListPage";
 import CustomerListPage from "./features/customers/pages/CustomerListPage";
+import ProductDetailPage from "./features/products/pages/ProductDetailPage";
+import WarehouseListPage from "./features/warehouses/pages/WarehouseListPage";
+import WarehouseDetailPage from "./features/warehouses/pages/WarehouseDetailPage";
 
 function ProtectedLayout() {
   return (
@@ -34,8 +37,12 @@ export const router = createBrowserRouter([
 
       { path: "dashboard", element: <DashboardPage /> },
       { path: "categories", element: <CategoryListPage /> },
+      { path: "products", element: <ProductListPage /> },
+      { path: "products/:id", element: <ProductDetailPage /> },
       { path: "suppliers", element: <SupplierListPage /> },
       { path: "customers", element: <CustomerListPage /> },
+      { path: "warehouses", element: <WarehouseListPage /> },
+      { path: "warehouses/:id", element: <WarehouseDetailPage /> },
 
       {
         path: "profile",
@@ -43,9 +50,6 @@ export const router = createBrowserRouter([
           <div className="text-text-secondary">Profil (coming soon)</div>
         ),
       },
-
-      // Master data
-      { path: "products", element: <ProductListPage /> },
 
       // Guard role
       {

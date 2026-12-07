@@ -30,4 +30,15 @@ class WarehouseController extends Controller
             ]
         ]);
     }
+
+    public function show(Warehouse $warehouse)
+    {
+        $warehouse->loadCount('locations');
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Detail gudang berhasil diambil.',
+            'data'    => new WarehouseResource($warehouse),
+        ]);
+    }
 }

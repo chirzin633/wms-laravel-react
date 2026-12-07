@@ -42,6 +42,7 @@ Route::prefix('v1')->group(function () {
 
         // Warehouse
         Route::get('/warehouses', [WarehouseController::class, 'index']);
+        Route::get('/warehouses/{warehouse}', [WarehouseController::class, 'show']);
         Route::get('/warehouses/{warehouse}/locations', [LocationController::class, 'index']);
         Route::post('/warehouses/{warehouse}/locations', [LocationController::class, 'store'])->middleware('role:admin');
 

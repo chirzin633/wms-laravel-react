@@ -15,6 +15,7 @@ import CustomerListPage from "./features/customers/pages/CustomerListPage";
 import ProductDetailPage from "./features/products/pages/ProductDetailPage";
 import WarehouseListPage from "./features/warehouses/pages/WarehouseListPage";
 import WarehouseDetailPage from "./features/warehouses/pages/WarehouseDetailPage";
+import LocationListPage from "./features/locations/pages/LocationListPage";
 
 function ProtectedLayout() {
   return (
@@ -43,6 +44,10 @@ export const router = createBrowserRouter([
       { path: "customers", element: <CustomerListPage /> },
       { path: "warehouses", element: <WarehouseListPage /> },
       { path: "warehouses/:id", element: <WarehouseDetailPage /> },
+      {
+        path: "warehouses/:warehouseId/locations",
+        element: <LocationListPage />,
+      },
 
       {
         path: "profile",

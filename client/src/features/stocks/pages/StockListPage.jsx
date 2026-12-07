@@ -132,7 +132,7 @@ export default function StockListPage() {
       key: "product",
       header: "Produk",
       render: (row) => (
-        <Link to={`/products/${row.product_id}`} className="group">
+        <Link to={`/stocks/${row.product_id}`} className="group">
           <p className="font-semibold text-text-primary group-hover:text-brand transition-colors">
             {row.product?.name ?? "-"}
           </p>

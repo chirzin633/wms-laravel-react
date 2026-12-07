@@ -16,6 +16,8 @@ import ProductDetailPage from "./features/products/pages/ProductDetailPage";
 import WarehouseListPage from "./features/warehouses/pages/WarehouseListPage";
 import WarehouseDetailPage from "./features/warehouses/pages/WarehouseDetailPage";
 import LocationListPage from "./features/locations/pages/LocationListPage";
+import StockListPage from "./features/stocks/pages/StockListPage";
+import StockSummaryPage from "./features/stocks/pages/StockSummaryPage";
 
 function ProtectedLayout() {
   return (
@@ -48,6 +50,8 @@ export const router = createBrowserRouter([
         path: "warehouses/:warehouseId/locations",
         element: <LocationListPage />,
       },
+      { path: "stocks", element: <StockListPage /> },
+      { path: "stocks/:productId", element: <StockSummaryPage /> },
 
       {
         path: "profile",

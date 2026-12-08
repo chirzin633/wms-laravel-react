@@ -63,6 +63,8 @@ export default function GoodsReceiptForm(props) {
     register,
     handleSubmit,
     setError,
+    setValue,
+    getValues,
     reset,
     formState: { errors },
   } = useForm({
@@ -143,6 +145,8 @@ export default function GoodsReceiptForm(props) {
       <div className="pt-2 border-t border-border-subtle">
         <GoodsReceiptItemsFields
           register={register}
+          setValue={setValue}
+          getValues={getValues}
           errors={errors}
           items={receivableItems}
           locations={locations}

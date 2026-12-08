@@ -1,7 +1,7 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { useAuth } from "./../../../hooks/useAuth";
 import { Link, useSearchParams } from "react-router";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useDebounce } from "use-debounce";
 import { useAdjustStock, useStocks } from "../hooks";
 import { useProducts } from "../../products/hooks";
@@ -38,6 +38,63 @@ export default function StockListPage() {
 
   const [searchInput, setSearchInput] = useState(search);
   const [debouncedSearch] = useDebounce(searchInput, 300);
+  const [viewMode, setViewMode] = useState("product");
+
+  const effectiveViewMode = locationId ? "location" : viewMode;
+
+  const { data, isLoading, isError, error, refetch, isFetching } = useStocks({
+    page,
+    per_page: effectiveViewMode === "product" ? 100 : DEFAULT_PER_PAGE,
+    search: search || undefined,
+    warehouse_id: warehouseId || undefined,
+    location_id: locationId || undefined,
+    category_id: categoryId || undefined,
+    low_stock: lowStock ? true : undefined,
+  });
+
+  const items = data?.items ?? [];
+  const meta = data?.meta ?? null;
+
+  const displayItems = useMemo(() => {
+    if (effectiveViewMode === "location") {
+      return items;
+    }
+
+    const grouped = new Map();
+    for (const row of items) {
+      const existing = grouped.get(row.product_id);
+
+      if (!existing) {
+        grouped.set(row.product_id, {
+          ...row,
+          quantity: row.quantity ?? 0,
+          reserved_quantity: row.reserved_quantity ?? 0,
+          available_quantity: row.available_quantity ?? 0,
+          locations_list: row.location?.code
+            ? [
+                {
+                  code: row.location.code,
+                  available: row.available_quantity ?? 0,
+                },
+              ]
+            : [],
+        });
+      } else {
+        existing.quantity += row.quantity ?? 0;
+        existing.reserved_quantity += row.reserved_quantity ?? 0;
+        existing.available_quantity += row.available_quantity ?? 0;
+
+        if (row.location?.code) {
+          existing.locations_list.push({
+            code: row.location.code,
+            available: row.available_quantity ?? 0,
+          });
+        }
+      }
+    }
+
+    return Array.from(grouped.values());
+  }, [items, effectiveViewMode]);
 
   useEffect(() => {
     if (debouncedSearch === search) {
@@ -55,19 +112,6 @@ export default function StockListPage() {
       return next;
     });
   }, [debouncedSearch, search, setSearchParams]);
-
-  const { data, isLoading, isError, error, refetch, isFetching } = useStocks({
-    page,
-    per_page: DEFAULT_PER_PAGE,
-    search: search || undefined,
-    warehouse_id: warehouseId || undefined,
-    location_id: locationId || undefined,
-    category_id: categoryId || undefined,
-    low_stock: lowStock ? true : undefined,
-  });
-
-  const items = data?.items ?? [];
-  const meta = data?.meta ?? null;
 
   const { data: productsData } = useProducts({ per_page: 100 });
   const products = productsData?.items ?? [];
@@ -146,8 +190,27 @@ export default function StockListPage() {
     {
       key: "location",
       header: "Lokasi",
-      render: (row) =>
-        row.location?.code ? (
+      render: (row) => {
+        if (effectiveViewMode === "product") {
+          const locs = row.locations_list ?? [];
+          if (locs.length === 0) {
+            return <span className="text-text-muted">-</span>;
+          }
+          return (
+            <div>
+              <p className="text-[12.5px] font-semibold text-text-primary font-mono">
+                {locs.map((l) => l.code).join(", ")}
+              </p>
+              <p className="text-[11px] text-text-muted">
+                {locs.length > 1
+                  ? `${locs.length} rak`
+                  : (row.warehouse?.name ?? "")}
+              </p>
+            </div>
+          );
+        }
+
+        return row.location?.code ? (
           <div>
             <p className="text-[13px] font-semibold text-text-primary font-mono">
               {row.location.code}
@@ -158,7 +221,8 @@ export default function StockListPage() {
           </div>
         ) : (
           <span className="text-text-muted">-</span>
-        ),
+        );
+      },
     },
 
     {
@@ -262,6 +326,32 @@ export default function StockListPage() {
               Stok Rendah
             </Button>
 
+            <div className="inline-flex rounded-xl border border-border-subtle bg-surface-subtle p-0.5">
+              <button
+                type="button"
+                onClick={() => setViewMode("product")}
+                disabled={Boolean(locationId)}
+                className={`px-3 py-1.5 rounded-lg text-[12px] font-semibold transition-colors ${
+                  effectiveViewMode === "product"
+                    ? "bg-surface text-brand shadow-xs"
+                    : "text-text-secondary hover:text-text-primary disabled:opacity-50"
+                }`}
+              >
+                Per Produk
+              </button>
+              <button
+                type="button"
+                onClick={() => setViewMode("location")}
+                className={`px-3 py-1.5 rounded-lg text-[12px] font-semibold transition-colors ${
+                  effectiveViewMode === "location"
+                    ? "bg-surface text-brand shadow-xs"
+                    : "text-text-secondary hover:text-text-primary"
+                }`}
+              >
+                Per Rak
+              </button>
+            </div>
+
             <Button
               variant="secondary"
               onClick={() =>
@@ -335,7 +425,7 @@ export default function StockListPage() {
 
       <Table
         columns={columns}
-        data={items}
+        data={displayItems}
         isLoading={isLoading}
         isError={isError}
         errorMessage={isError ? getErrorMessage(error) : undefined}
@@ -348,16 +438,18 @@ export default function StockListPage() {
         }
       />
 
-      <Pagination
-        meta={meta}
-        onPageChange={(p) => {
-          setSearchParams((prev) => {
-            const next = new URLSearchParams(prev);
-            next.set("page", String(p));
-            return next;
-          });
-        }}
-      />
+      {effectiveViewMode === "location" && (
+        <Pagination
+          meta={meta}
+          onPageChange={(p) => {
+            setSearchParams((prev) => {
+              const next = new URLSearchParams(prev);
+              next.set("page", String(p));
+              return next;
+            });
+          }}
+        />
+      )}
 
       <StockAdjustmentModal
         open={modalOpen}

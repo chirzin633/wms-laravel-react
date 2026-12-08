@@ -21,6 +21,7 @@ import StockSummaryPage from "./features/stocks/pages/StockSummaryPage";
 import StockMovementListPage from "./features/stockMovements/pages/StockMovementListPage";
 import PurchaseOrderListPage from "./features/purchaseOrders/pages/PurchaseOrderListPage";
 import PurchaseOrderDetailPage from "./features/purchaseOrders/pages/PurchaseOrderDetailPage";
+import GoodsReceiptListPage from "./features/goodsReceipt/pages/GoodsReceiptListPage";
 
 function ProtectedLayout() {
   return (
@@ -58,6 +59,7 @@ export const router = createBrowserRouter([
       { path: "stock-movements", element: <StockMovementListPage /> },
       { path: "purchase-orders", element: <PurchaseOrderListPage /> },
       { path: "purchase-orders/:id", element: <PurchaseOrderDetailPage /> },
+      { path: "goods-receipts", element: <GoodsReceiptListPage /> },
 
       {
         path: "profile",

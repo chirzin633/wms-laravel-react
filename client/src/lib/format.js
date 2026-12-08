@@ -1,5 +1,5 @@
 // Format tanggal ke format Indonesia yang mudah dibaca
-export function FormatDate(value) {
+export function formatDate(value) {
   if (!value) {
     return "-";
   }

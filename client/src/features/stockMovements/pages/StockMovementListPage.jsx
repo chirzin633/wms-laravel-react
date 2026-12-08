@@ -15,7 +15,7 @@ import {
 } from "../../../components/ui/index";
 import { ArrowDownRight, ArrowUpRight, RotateCw, Search } from "lucide-react";
 import { getErrorMessage } from "../../../lib/api";
-import { FormatDate } from "../../../lib/format";
+import { formatDate } from "../../../lib/format";
 
 const MOVEMENT_TYPE_LABELS = {
   in: "Masuk",
@@ -86,7 +86,7 @@ export default function StockMovementListPage() {
       header: "Tanggal",
       render: (row) => (
         <span className="text-[12.5px] text-text-secondary">
-          {FormatDate(row.created_at)}
+          {formatDate(row.created_at)}
         </span>
       ),
     },

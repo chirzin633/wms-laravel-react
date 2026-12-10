@@ -131,7 +131,7 @@ export const SIDEBAR_MENU = [
       },
       {
         label: "Picking",
-        to: "/sales-orders",
+        to: "/sales-orders?status=confirmed",
         icon: ScanLine,
         roles: ["staff", "admin"],
       },

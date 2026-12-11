@@ -7,7 +7,7 @@ export async function getPickingListBySalesOrder(salesOrderId) {
 
 export async function pickItems(pickingListId, payload) {
   const { data } = await api.post(
-    `/picking-list/${pickingListId}/pick`,
+    `/picking-lists/${pickingListId}/pick`,
     payload,
   );
   return data;

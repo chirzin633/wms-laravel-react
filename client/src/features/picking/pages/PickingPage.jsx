@@ -87,16 +87,33 @@ export default function PickingPage() {
       };
     }
 
-    setPendingPicks((prev) => [
-      ...prev,
-      {
-        picking_item_id: matchedItem.id,
-        sku: product.sku,
-        location_code: location.code,
-        quantity_picked: values.quantity_picked,
-        product_name: product.name,
-      },
-    ]);
+    setPendingPicks((prev) => {
+      const existingIndex = prev.findIndex(
+        (p) => p.picking_item_id === matchedItem.id,
+      );
+
+      if (existingIndex !== -1) {
+        return prev.map((p, idx) => {
+          return idx === existingIndex
+            ? {
+                ...p,
+                quantity_picked: p.quantity_picked + values.quantity_picked,
+              }
+            : p;
+        });
+      }
+
+      return [
+        ...prev,
+        {
+          picking_item_id: matchedItem.id,
+          sku: product.sku,
+          location_code: location.code,
+          quantity_picked: values.quantity_picked,
+          product_name: product.name,
+        },
+      ];
+    });
 
     return { success: true };
   }
@@ -112,12 +129,14 @@ export default function PickingPage() {
     try {
       await pickMutation.mutateAsync({
         pickingListId: pickingList.id,
-        payload: pendingPicks.map((p) => ({
-          picking_item_id: p.picking_item_id,
-          sku: p.sku,
-          location_code: p.location_code,
-          quantity_picked: p.quantity_picked,
-        })),
+        payload: {
+          items: pendingPicks.map((p) => ({
+            picking_item_id: p.picking_item_id,
+            sku: p.sku,
+            location_code: p.location_code,
+            quantity_picked: p.quantity_picked,
+          })),
+        },
       });
       await showSuccess("Picking berhasil disimpan.");
       setPendingPicks([]);

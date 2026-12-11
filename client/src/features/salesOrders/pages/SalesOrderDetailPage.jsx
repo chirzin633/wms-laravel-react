@@ -93,7 +93,6 @@ export default function SalesOrderDetailPage() {
     {
       key: "quantity_ordered",
       header: "Dipesan",
-      className: "text-right",
       render: (row) => (
         <span className="text-[13px] tabular-nums text-text-primary">
           {row.quantity_ordered}
@@ -104,7 +103,6 @@ export default function SalesOrderDetailPage() {
     {
       key: "quantity_picked",
       header: "Di-pick",
-      className: "text-right",
       render: (row) => (
         <span className="text-[13px] tabular-nums text-text-secondary">
           {row.quantity_picked ?? 0}
@@ -115,7 +113,6 @@ export default function SalesOrderDetailPage() {
     {
       key: "quantity_shipped",
       header: "Dikirim",
-      className: "text-right",
       render: (row) => (
         <span className="text-[13px] tabular-nums text-text-secondary">
           {row.quantity_shipped ?? 0}
@@ -126,7 +123,6 @@ export default function SalesOrderDetailPage() {
     {
       key: "remaining_to_pick",
       header: "Sisa Pick",
-      className: "text-right",
       render: (row) => {
         const remaining =
           row.remaining_to_pick ??

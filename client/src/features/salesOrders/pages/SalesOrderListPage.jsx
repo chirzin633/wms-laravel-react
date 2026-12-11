@@ -11,6 +11,7 @@ import { showError, showSuccess } from "../../../lib/alert";
 import { getErrorMessage } from "../../../lib/api";
 import { formatDate } from "../../../lib/format";
 import {
+  Badge,
   Button,
   Input,
   PageHeader,
@@ -151,6 +152,22 @@ export default function SalesOrderListPage() {
           {row.items?.length ?? row.items_count ?? 0} item
         </span>
       ),
+    },
+
+    {
+      key: "actions",
+      header: "",
+      render: (row) =>
+        (row.status === "confirmed" || row.status === "picking") &&
+        canOperate ? (
+          <Button
+            size="sm"
+            variant="secondary"
+            onClick={() => navigate(`/sales-orders/${row.id}/picking`)}
+          >
+            Pick
+          </Button>
+        ) : null,
     },
   ];
 

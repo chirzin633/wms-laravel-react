@@ -44,11 +44,7 @@ export const purchaseOrderSchema = z
   .object(poSchema)
   .superRefine((data, ctx) => {
     // expected_at tidak boleh sebelum ordered_at
-    if (
-      data.ordered_at &&
-      data.expected_at &&
-      data.expected_at < data.ordered_at
-    ) {
+    if (data.expected_at && data.expected_at < data.ordered_at.slice(0, 10)) {
       ctx.addIssue({
         path: ["expected_at"],
         code: "custom",
@@ -73,8 +69,13 @@ export const purchaseOrderSchema = z
 
 export const purchaseOrderDefaultValues = {
   supplier_id: "",
-  ordered_at: new Date().toISOString().slice(0, 10),
+  ordered_at: toLocalDateInput(),
   expected_at: "",
   notes: "",
   items: [{ product_id: "", quantity_ordered: 1, unit_price: 0 }],
 };
+
+function toLocalDateInput(date = new Date()) {
+  const offset = date.getTimezoneOffset() * 60000;
+  return new Date(date.getTime() - offset).toISOString().slice(0, 10);
+}

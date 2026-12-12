@@ -8,7 +8,7 @@ import { DEFAULT_PER_PAGE } from "../../../lib/constants";
 import { useSuppliers } from "../../suppliers/hooks";
 import { useProducts } from "../../products/hooks";
 import { showError, showSuccess } from "../../../lib/alert";
-import { formatDate, formatRupiah } from "../../../lib/format";
+import { formatDate, formatDateOnly, formatRupiah } from "../../../lib/format";
 import {
   Badge,
   Button,
@@ -161,7 +161,7 @@ export default function PurchaseOrderListPage() {
       render: (row) =>
         row.expected_at ? (
           <span className="text-[12.5px] text-text-secondary">
-            {formatDate(row.expected_at)}
+            {formatDateOnly(row.expected_at)}
           </span>
         ) : (
           <span className="text-text-muted">-</span>

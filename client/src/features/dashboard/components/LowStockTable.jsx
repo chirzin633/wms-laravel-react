@@ -28,7 +28,7 @@ export default function LowStockTable(props) {
       className: "text-right",
       render: (row) => (
         <span className="text-[13px] tabular-nums font-bold text-negative">
-          {row.available_quantity ?? 0}
+          {row.quantity ?? 0}
         </span>
       ),
     },
@@ -59,6 +59,7 @@ export default function LowStockTable(props) {
     <Table
       columns={columns}
       data={items}
+      rowKey={(row) => row.product_id ?? row.id}
       emptyTitle="Semua stok aman"
       emptyDescription="Tidak ada produk di bawah stok minimum."
     />

@@ -23,7 +23,7 @@ class PurchaseOrderResource extends JsonResource
                 'name' => $this->supplier->name,
             ]),
             'status' => $this->status,
-            'ordered_at' => $this->ordered_at?->toDateString(),
+            'ordered_at' => $this->ordered_at?->toISOString(),
             'expected_at' => $this->expected_at?->toDateString(),
             'notes' => $this->notes,
             'total_amount' => $this->whenLoaded('items', fn() => $this->total_amount),

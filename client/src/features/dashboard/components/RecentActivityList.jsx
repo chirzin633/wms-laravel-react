@@ -42,7 +42,10 @@ export default function RecentActivityList(props) {
         const config = TYPE_CONFIG[activity.type] ?? TYPE_CONFIG.in;
         const Icon = config.icon;
         const productName =
-          activity.product?.name ?? activity.description ?? "Aktivitas";
+          activity.product?.name ??
+          (typeof activity.product === "string" ? activity.product : null) ??
+          activity.description ??
+          "Aktivitas";
 
         return (
           <li

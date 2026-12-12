@@ -11,7 +11,11 @@ import {
   PageHeader,
   Table,
 } from "../../../components/ui/index";
-import { formatDate, formatRupiah } from "../../../lib/format";
+import {
+  formatDate,
+  formatDateOnly,
+  formatRupiah,
+} from "../../../lib/format";
 import { ArrowLeft, CheckCircle2, PackageCheck } from "lucide-react";
 
 export default function PurchaseOrderDetailPage() {
@@ -199,7 +203,7 @@ export default function PurchaseOrderDetailPage() {
 
       <PageHeader
         title={po.code ?? `PO #${po.id}`}
-        description={`Dibuat ${formatDate(po.ordered_at)}`}
+        description={`Dibuat ${formatDate(po.created_at)}`}
         actions={actions}
       />
 
@@ -218,7 +222,7 @@ export default function PurchaseOrderDetailPage() {
             />
             <InfoItem
               label="Perkiraan Tiba"
-              value={po.expected_at ? formatDate(po.expected_at) : "-"}
+              value={po.expected_at ? formatDateOnly(po.expected_at) : "-"}
             />
             {po.notes && (
               <div className="sm:col-span-2">

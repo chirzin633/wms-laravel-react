@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Models\PurchaseOrder;
 use App\Models\PurchaseOrderItem;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use RuntimeException;
 
@@ -19,7 +20,10 @@ class PurchaseOrderService
             $po = PurchaseOrder::create([
                 'code' => $code,
                 'supplier_id' => $validated['supplier_id'],
-                'ordered_at' => $validated['ordered_at'],
+                'ordered_at' => Carbon::parse($validated['ordered_at'])
+                    ->setTimezone('Asia/Jakarta')
+                    ->setTimeFrom(now('Asia/Jakarta'))
+                    ->utc(),
                 'expected_at' => $validated['expected_at'] ?? null,
                 'notes' => $validated['notes'] ?? null,
             ]);

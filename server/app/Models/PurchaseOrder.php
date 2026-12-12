@@ -22,7 +22,7 @@ class PurchaseOrder extends Model
     ];
 
     protected $casts = [
-        'ordered_at' => 'date',
+        'ordered_at' => 'datetime',
         'expected_at' => 'date',
     ];
 

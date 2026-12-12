@@ -16,6 +16,7 @@ class CategoryController extends Controller
         $perPage = min(max((int) $request->query('per_page', 15), 1), 100);
 
         $categories = Category::query()
+            ->withCount('products')
             ->search($request->query('search'))
             ->orderBy('name')
             ->paginate($perPage);

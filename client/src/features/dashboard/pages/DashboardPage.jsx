@@ -61,6 +61,7 @@ export default function DashboardPage() {
   }
 
   const d = data ?? {};
+  const s = d.summary ?? {};
 
   const sectionUsage =
     Array.isArray(d.section_usage) && d.section_usage.length > 0
@@ -106,30 +107,30 @@ export default function DashboardPage() {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
         <KpiCard
           label="Total SKU"
-          value={d.total_sku ?? 0}
+          value={s.total_sku ?? 0}
           icon={Package}
           tone="brand"
         />
 
         <KpiCard
           label="Total Stok"
-          value={(d.total_stock ?? 0).toLocaleString("id-ID")}
+          value={(s.total_stock ?? 0).toLocaleString("id-ID")}
           icon={Boxes}
           tone="default"
         />
 
         <KpiCard
           label="Stok Rendah"
-          value={d.low_stock_count ?? 0}
+          value={s.low_stock_count ?? 0}
           icon={AlertTriangle}
-          tone={d.low_stock_count > 0 ? "negative" : "positive"}
+          tone={s.low_stock_count > 0 ? "negative" : "positive"}
         />
 
         <KpiCard
           label="Pesanan Tertunda"
-          value={d.pending_orders ?? 0}
+          value={s.pending_orders ?? 0}
           icon={Clock}
-          tone={d.pending_orders > 0 ? "brand" : "positive"}
+          tone={s.pending_orders > 0 ? "brand" : "positive"}
         />
       </div>
 
@@ -185,7 +186,7 @@ export default function DashboardPage() {
               Lihat semua →
             </Link>
           </div>
-          <LowStockTable items={(d.low_stock_items ?? []).slice(0, 5)} />
+          <LowStockTable items={(d.low_stock ?? []).slice(0, 5)} />
         </Card>
 
         <Card className="lg:col-span-3">
@@ -205,9 +206,7 @@ export default function DashboardPage() {
               Lihat semua →
             </Link>
           </div>
-          <RecentActivityList
-            items={(d.recent_activities ?? []).slice(0, 10)}
-          />
+          <RecentActivityList items={(d.recent_movements ?? []).slice(0, 10)} />
         </Card>
       </div>
     </div>

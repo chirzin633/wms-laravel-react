@@ -18,6 +18,7 @@ class Shipment extends Model
         'courier',
         'tracking_no',
         'shipped_at',
+        'created_by'
     ];
 
     protected $casts = [
@@ -27,6 +28,11 @@ class Shipment extends Model
     public function salesOrder(): BelongsTo
     {
         return $this->belongsTo(SalesOrder::class);
+    }
+
+    public function creator(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'created_by');
     }
 
     public function scopeSearch(Builder $query, $term)

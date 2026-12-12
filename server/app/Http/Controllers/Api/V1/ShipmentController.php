@@ -19,7 +19,7 @@ class ShipmentController extends Controller
         $perPage = min(max((int) $request->query('per_page', 15), 1), 100);
 
         $shipments = Shipment::query()
-            ->with(['salesOrder.customer'])
+            ->with(['salesOrder.customer', 'creator'])
             ->search($request->query('search'))
             ->orderByDesc('shipped_at')
             ->orderByDesc('id')
@@ -40,7 +40,7 @@ class ShipmentController extends Controller
 
     public function show(Shipment $shipment)
     {
-        $shipment->load(['salesOrder.customer', 'salesOrder.items.product']);
+        $shipment->load(['salesOrder.customer', 'salesOrder.items.product', 'creator']);
 
         return response()->json([
             'success' => true,

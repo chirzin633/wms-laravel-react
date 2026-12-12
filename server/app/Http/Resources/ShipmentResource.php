@@ -29,6 +29,11 @@ class ShipmentResource extends JsonResource
                 'items' => $this->salesOrder->relationLoaded('items')
                     ? SalesOrderItemResource::collection($this->salesOrder->items) : [],
             ]),
+            'created_by' => $this->created_by,
+            'creator' => $this->whenLoaded('creator', fn() => $this->creator ? [
+                'id' => $this->creator->id,
+                'name' => $this->creator->name
+            ] : null),
             'courier' => $this->courier,
             'tracking_no' => $this->tracking_no,
             'shipped_at' => $this->shipped_at?->toISOString(),

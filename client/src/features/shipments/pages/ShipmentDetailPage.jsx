@@ -8,7 +8,7 @@ import {
 } from "../../../components/ui/index";
 import { getErrorMessage } from "../../../lib/api";
 import { ArrowLeft, ExternalLink } from "lucide-react";
-import { formatDate } from "../../../lib/format";
+import { formatDate, formatDateOnly } from "../../../lib/format";
 
 export default function ShipmentDetailPage() {
   const { id } = useParams();
@@ -64,7 +64,7 @@ export default function ShipmentDetailPage() {
 
       <PageHeader
         title={shipment.code ?? `Shipment #${shipment.id}`}
-        description={`Dikirim ${formatDate(shipment.shipped_at)}`}
+        description={`Dikirim ${formatDateOnly(shipment.shipped_at)}`}
         actions={
           so?.id ? (
             <Link to={`/sales-orders/${so.id}`}>
@@ -94,7 +94,7 @@ export default function ShipmentDetailPage() {
             />
             <InfoItem
               label="Tanggal Kirim"
-              value={formatDate(shipment.shipped_at)}
+              value={formatDateOnly(shipment.shipped_at)}
             />
             <InfoItem
               label="Sales Order"
@@ -117,7 +117,7 @@ export default function ShipmentDetailPage() {
           </dl>
         </Card>
 
-        <Card className="bg-brand text-white border-brand">
+        <Card className="bg-brand! text-white border-brand!">
           <p className="text-[11px] font-medium text-white/60 uppercase tracking-wider">
             Status Sales Order
           </p>

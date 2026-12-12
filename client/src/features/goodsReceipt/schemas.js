@@ -76,7 +76,12 @@ export function createGoodsReceiptSchema(remainingMap = {}) {
 
 export const goodsReceiptDefaultValues = {
   purchase_order_id: "",
-  received_at: new Date().toISOString().slice(0, 10),
+  received_at: toLocalDateInput(),
   notes: "",
   items: [],
 };
+
+function toLocalDateInput(date = new Date()) {
+  const offset = date.getTimezoneOffset() * 60000;
+  return new Date(date.getTime() - offset).toISOString().slice(0, 10);
+}

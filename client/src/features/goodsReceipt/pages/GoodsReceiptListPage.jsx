@@ -184,7 +184,7 @@ export default function GoodsReceiptListPage() {
       header: "Oleh",
       render: (row) => (
         <span className="text-[12.5px] text-text-secondary">
-          {row.created_by?.name ?? row.user?.name ?? "-"}
+          {row.receiver?.name ?? "-"}
         </span>
       ),
     },

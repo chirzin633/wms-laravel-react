@@ -8,7 +8,7 @@ import { DEFAULT_PER_PAGE } from "../../../lib/constants";
 import { useSalesOrders } from "../../salesOrders/hooks";
 import { showError, showSuccess } from "../../../lib/alert";
 import { getErrorMessage } from "../../../lib/api";
-import { formatDate } from "../../../lib/format";
+import { formatDateOnly } from "../../../lib/format";
 import {
   Button,
   Input,
@@ -128,7 +128,7 @@ export default function ShipmentListPage() {
             {row.code ?? `#${row.id}`}
           </p>
           <p className="text-[11.5px] text-text-muted mt-0.5">
-            {formatDate(row.shipped_at)}
+            {formatDateOnly(row.shipped_at)}
           </p>
         </button>
       ),
@@ -174,7 +174,7 @@ export default function ShipmentListPage() {
       header: "Oleh",
       render: (row) => (
         <span className="text-[12.5px] text-text-secondary">
-          {row.created_by?.name ?? row.user?.name ?? "-"}
+          {row.creator?.name ?? "-"}
         </span>
       ),
     },

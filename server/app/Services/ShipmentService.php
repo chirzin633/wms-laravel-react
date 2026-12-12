@@ -44,11 +44,12 @@ class ShipmentService
 
             // buat shipment record
             $shipment = Shipment::create([
-                'code'           => $code,
+                'code' => $code,
                 'sales_order_id' => $so->id,
-                'courier'        => $validated['courier'],
-                'tracking_no'    => $validated['tracking_no'] ?? null,
-                'shipped_at'     => $validated['shipped_at'],
+                'courier' => $validated['courier'],
+                'tracking_no' => $validated['tracking_no'] ?? null,
+                'shipped_at' => $validated['shipped_at'],
+                'created_by' => $userId
             ]);
 
             $pickingItems = $so->pickingList->items
@@ -80,7 +81,7 @@ class ShipmentService
             $so->status = 'shipped';
             $so->save();
 
-            return $shipment->load('salesOrder.customer');
+            return $shipment->load(['salesOrder.customer', 'creator']);
         });
     }
 }

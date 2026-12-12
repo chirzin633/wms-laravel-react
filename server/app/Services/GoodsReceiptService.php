@@ -6,6 +6,7 @@ use App\Models\GoodsReceipt;
 use App\Models\GoodsReceiptItem;
 use App\Models\PurchaseOrder;
 use App\Models\PurchaseOrderItem;
+use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
 use RuntimeException;
 
@@ -34,7 +35,10 @@ class GoodsReceiptService
                 'code'              => $code,
                 'purchase_order_id' => $po->id,
                 'received_by'       => $userId,
-                'received_at'       => $validated['received_at'],
+                'received_at'       => Carbon::parse($validated['received_at'])
+                    ->setTimezone('Asia/Jakarta')
+                    ->setTimeFrom(now('Asia/Jakarta'))
+                    ->utc(),
                 'notes'             => $validated['notes'] ?? null,
                 'status'            => 'completed',
             ]);

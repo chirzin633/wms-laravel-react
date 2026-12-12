@@ -23,7 +23,7 @@ class SalesOrderResource extends JsonResource
                 'name' => $this->customer->name,
             ]),
             'status' => $this->status,
-            'ordered_at' => $this->ordered_at?->toDateString(),
+            'ordered_at' => $this->ordered_at?->toISOString(),
             'notes' => $this->notes,
             'items' => SalesOrderItemResource::collection($this->whenLoaded('items')),
             'picking_list' => $this->whenLoaded('pickingList', fn() => [

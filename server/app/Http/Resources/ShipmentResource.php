@@ -22,11 +22,12 @@ class ShipmentResource extends JsonResource
                 'id' => $this->salesOrder->id,
                 'code' => $this->salesOrder->code,
                 'status' => $this->salesOrder->status,
-                'customer' => $this->salesOrder->whenLoaded('customer', fn() => [
+                'customer' => $this->salesOrder->relationLoaded('customer') ? [
                     'id' => $this->salesOrder->customer->id,
                     'name' => $this->salesOrder->customer->name,
-                ]),
-                'items' => SalesOrderItemResource::collection($this->salesOrder->whenLoaded('items'))
+                ] : null,
+                'items' => $this->salesOrder->relationLoaded('items')
+                    ? SalesOrderItemResource::collection($this->salesOrder->items) : [],
             ]),
             'courier' => $this->courier,
             'tracking_no' => $this->tracking_no,

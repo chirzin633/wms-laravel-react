@@ -22,7 +22,7 @@ class SalesOrder extends Model
     ];
 
     protected $casts = [
-        'ordered_at' => 'date',
+        'ordered_at' => 'datetime',
     ];
 
     public function customer(): BelongsTo

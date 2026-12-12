@@ -48,7 +48,12 @@ export const salesOrderSchema = z
 
 export const salesOrderDefaultValues = {
   customer_id: "",
-  ordered_at: new Date().toISOString().slice(0, 10),
+  ordered_at: toLocalDateInput(),
   notes: "",
   items: [{ product_id: "", quantity_ordered: 1 }],
 };
+
+function toLocalDateInput(date = new Date()) {
+  const offset = date.getTimezoneOffset() * 60000;
+  return new Date(date.getTime() - offset).toISOString().slice(0, 10);
+}

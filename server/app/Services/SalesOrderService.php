@@ -7,6 +7,7 @@ use App\Models\PickingList;
 use App\Models\SalesOrder;
 use App\Models\SalesOrderItem;
 use App\Models\Stock;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use RuntimeException;
 
@@ -23,7 +24,10 @@ class SalesOrderService
             $so = SalesOrder::create([
                 'code' => $code,
                 'customer_id' => $validated['customer_id'],
-                'ordered_at' => $validated['ordered_at'],
+                'ordered_at' => Carbon::parse($validated['ordered_at'])
+                    ->setTimezone('Asia/Jakarta')
+                    ->setTimeFrom(now('Asia/Jakarta'))
+                    ->utc(),
                 'notes' => $validated['notes'] ?? null,
                 'status' => 'draft',
             ]);

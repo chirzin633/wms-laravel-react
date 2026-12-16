@@ -63,10 +63,12 @@ export default function DashboardPage() {
   const d = data ?? {};
   const s = d.summary ?? {};
 
-  const sectionUsage =
-    Array.isArray(d.section_usage) && d.section_usage.length > 0
-      ? d.section_usage[0]
-      : { percent: d.section_usage ?? 0, name: "Location Used" };
+  const sectionUsage = d.section_usage ?? {
+    percent: 0,
+    name: "Location Used",
+    occupied: 0,
+    total: 0,
+  };
 
   return (
     <div>
@@ -160,7 +162,11 @@ export default function DashboardPage() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-4">
         <ChartCard
           title="Kapasitas Gudang"
-          subtitle="Persentase lokasi terpakai"
+          subtitle={
+            sectionUsage.total > 0
+              ? `${sectionUsage.occupied} dari ${sectionUsage.total} lokasi terpakai`
+              : "Persentase lokasi terpakai"
+          }
           isLoading={isLoading}
         >
           <SectionUsageChart

@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Models\Location;
 use App\Models\Product;
 use App\Models\SalesOrder;
 use App\Models\Stock;
@@ -17,7 +18,8 @@ class DashboardService
             'inbound_vs_outbound' => $this->getInboundVsOutbound($days),
             'stock_by_category' => $this->getStockByCategory(),
             'low_stock' => $this->getLowStock(),
-            'recent_movements' => $this->getRecentMovements()
+            'recent_movements' => $this->getRecentMovements(),
+            'section_usage' => $this->getSectionUsage()
         ];
     }
 
@@ -156,5 +158,28 @@ class DashboardService
             ->where('products.is_active', true)
             ->groupBy('products.id', 'products.sku', 'products.name', 'products.min_stock')
             ->havingRaw('COALESCE(SUM(stocks.quantity), 0) < products.min_stock');
+    }
+
+    private function getSectionUsage()
+    {
+        $total = Location::query()
+            ->where('type', 'storage')
+            ->whereNull('deleted_at')
+            ->count();
+
+        $occupied = Stock::query()
+            ->join('locations', 'stocks.location_id', '=', 'locations.id')
+            ->where('locations.type', 'storage')
+            ->whereNull('locations.deleted_at')
+            ->where('stocks.quantity', '>', 0)
+            ->distinct()
+            ->count('stocks.location_id');
+
+        return [
+            'percent' => $total > 0 ? (int) round(($occupied / $total) * 100) : 0,
+            'name' => 'Location Used',
+            'occupied' => $occupied,
+            'total' => $total,
+        ];
     }
 }
